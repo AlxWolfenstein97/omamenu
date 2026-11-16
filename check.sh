@@ -26,6 +26,11 @@ rg -q 'searchTerms' "$here/MenuModel.js" || bad "4.5 searchTerms missing"
 rg -q 'readMenuJsonc' "$here/MenuModel.js" || bad "4.5 mid-write-safe reader missing"
 rg -q 'isDisabled' "$here/MenuModel.js" || bad "4.5 disabled rows missing"
 rg -q 'keepMenuRows' "$here/MenuModel.js" || bad "4.5 keepMenuRows missing"
+rg -q 'Key_V && \(event.modifiers & Qt.ControlModifier\)' "$here/Menu.qml" \
+  || bad "Ctrl+V paste block missing"
+rg -q 'Key_Insert && \(event.modifiers & Qt.ShiftModifier\)' "$here/Menu.qml" \
+  || bad "Shift+Insert paste block missing"
+rg -q 'maximumLength: 1024' "$here/Menu.qml" || bad "filter length cap missing"
 
 if command -v omarchy-plugin-validate >/dev/null 2>&1; then
   if omarchy-plugin-validate "$here" >/dev/null 2>&1; then

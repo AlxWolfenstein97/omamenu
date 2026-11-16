@@ -1409,6 +1409,11 @@ Item {
             if (root.filterText) root.setFilter("")
             else root.cancel()
             event.accepted = true
+          } else if ((event.key === Qt.Key_V && (event.modifiers & Qt.ControlModifier))
+                     || (event.key === Qt.Key_Insert && (event.modifiers & Qt.ShiftModifier))) {
+            // Paste has no size or deadline bound and the launcher never needs
+            // it; accepting here keeps the clipboard out of the filter line.
+            event.accepted = true
           } else if (Util.editsFilter(event, root.filterText)) {
             root.setFilter(Util.editedFilter(event, root.filterText))
             event.accepted = true
@@ -1479,6 +1484,9 @@ Item {
             keyHandler: keyCatcher
             // Input-method commits bypass key handling, so the dialog has to refuse them here.
             readOnly: root.deleteConfirmOpen
+            // The panel is a launcher, not an editor: keep an accidental huge
+            // clipboard/IME commit from turning the filter into a data store.
+            maximumLength: 1024
             color: root.foreground
             font.family: root.fontFamily
             font.pixelSize: Style.font.heading

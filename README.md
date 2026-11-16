@@ -68,6 +68,9 @@ omarchy plugin remove io.github.alxwolfenstein97.omamenu
   Apps, hidden entries and icons stay in lockstep with stock.
 - Bar widget IPC targets stay `omarchy.menu`; the shell routes them through
   `clonedFrom`.
+- The search line ignores clipboard paste (`Ctrl+V`, `Shift+Insert`) and caps
+  at 1024 characters. A launcher never needs a pasted document, and an
+  unbounded clipboard transfer is an easy way to stall it.
 
 ## Limits
 
