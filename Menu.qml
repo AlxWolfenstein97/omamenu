@@ -1506,6 +1506,20 @@ Item {
             elide: Text.ElideRight
           }
 
+          // The host FilterInput is a TextInput: on some Qt/Wayland builds a
+          // middle-click pastes the PRIMARY selection straight into it, and
+          // that clipboard read happens before maximumLength is enforced. This
+          // transparent overlay eats only middle-button events so the text
+          // input never triggers the paste; left-clicks are not in
+          // acceptedButtons, so focus/typing and the IME path are untouched.
+          MouseArea {
+            anchors.fill: filterInput
+            z: 1
+            acceptedButtons: Qt.MiddleButton
+            onPressed: function(mouse) { mouse.accepted = true }
+            onReleased: function(mouse) { mouse.accepted = true }
+          }
+
         }
 
         Item {

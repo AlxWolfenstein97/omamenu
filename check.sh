@@ -31,6 +31,8 @@ rg -q 'Key_V && \(event.modifiers & Qt.ControlModifier\)' "$here/Menu.qml" \
 rg -q 'Key_Insert && \(event.modifiers & Qt.ShiftModifier\)' "$here/Menu.qml" \
   || bad "Shift+Insert paste block missing"
 rg -q 'maximumLength: 1024' "$here/Menu.qml" || bad "filter length cap missing"
+rg -q 'acceptedButtons: Qt.MiddleButton' "$here/Menu.qml" \
+  || bad "middle-click PRIMARY paste guard missing"
 
 if command -v omarchy-plugin-validate >/dev/null 2>&1; then
   if omarchy-plugin-validate "$here" >/dev/null 2>&1; then
