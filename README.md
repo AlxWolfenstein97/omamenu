@@ -17,12 +17,12 @@ Omarchy’s menu is narrow on purpose. Long labels (`Heroic (Epic Games)`,
 Hovering or arrowing onto them leaves you guessing. OmaMenu shows the
 rest when you care, and stays quiet when the name already fits.
 
-It also keeps the stock Apps filter: 4.5’s shared `AppLibrary` owns
+It also keeps the stock Apps filter: 4.6’s shared `AppLibrary` owns
 `/usr/share/omarchy/default/omarchy/launcher.hides`, the usual
 `NoDisplay` / `OnlyShowIn` scan, icons and launching, so Avahi and friends
 stay out of the list without a private copy.
 
-This is a small fork of stock menu (marquee only) — rebased onto Omarchy 4.5
+This is a small fork of stock menu (marquee only) — rebased onto Omarchy 4.6
 so upstream menu fixes land here when we refresh the repo; grab them with
 `omarchy plugin update`. You don’t need to rebase anything yourself.
 
@@ -63,7 +63,7 @@ omarchy plugin remove io.github.alxwolfenstein97.omamenu
 
 ## Notes
 
-- 4.5 injects the shell’s shared `AppLibrary` into menu-kind plugins, so
+- 4.6 injects the shell’s shared `AppLibrary` into menu-kind plugins, so
   OmaMenu carries no private `AppSearch.js` copy, hide-list scan or icon index.
   Apps, hidden entries and icons stay in lockstep with stock.
 - Bar widget IPC targets stay `omarchy.menu`; the shell routes them through
@@ -75,18 +75,17 @@ omarchy plugin remove io.github.alxwolfenstein97.omamenu
 ## Limits
 
 - Marquee only runs on highlighted overflow rows; idle rows still elide.
-- The 4.5 grid launcher already avoids most label truncation; OmaMenu keeps
+- The 4.6 grid launcher already avoids most label truncation; OmaMenu keeps
   the marquee for the list, search, font and plugin rows where it still helps.
 
-## Fresh VM smoke test
+## Live smoke test (Omarchy 4.6)
 
 ```sh
 omarchy plugin add https://github.com/AlxWolfenstein97/omamenu.git --enable
-# disable stock menu if the clone owns the bar slot (Workshop / clone flow)
 omarchy-restart-shell
-# Apps submenu: rows and icons come from the shell's shared AppLibrary.
-# Highlight an overflowing row (long app name, font, plugin id) and watch it
-# scroll; idle rows should still elide.
+# Open menu (Super+Space): check Apps, keybindings mode, uninstall flow, Alt variants.
+# Highlight an overflowing row (long app name, font, plugin id) and watch it scroll.
+# Idle rows should still elide.
 ```
 ## Credits
 
