@@ -1620,6 +1620,11 @@ Item {
             if (root.filterText) root.setFilter("")
             else root.cancel()
             event.accepted = true
+          } else if ((event.key === Qt.Key_V && (event.modifiers & Qt.ControlModifier))
+                     || (event.key === Qt.Key_Insert && (event.modifiers & Qt.ShiftModifier))) {
+            // Paste has no size or deadline bound and the launcher never needs
+            // it; accepting here keeps the clipboard out of the filter line.
+            event.accepted = true
           } else if (Util.editsFilter(event, root.filterText)) {
             root.setFilter(Util.editedFilter(event, root.filterText))
             event.accepted = true
@@ -1706,6 +1711,9 @@ Item {
             keyHandler: keyCatcher
             // Input-method commits bypass key handling, so the dialog has to refuse them here.
             readOnly: root.deleteConfirmOpen
+            // The panel is a launcher, not an editor: keep an accidental huge
+            // clipboard/IME commit from turning the filter into a data store.
+            maximumLength: 1024
             color: root.foreground
             font.family: root.fontFamily
             font.pixelSize: Style.font.heading
@@ -1723,6 +1731,20 @@ Item {
             font.family: root.fontFamily
             font.pixelSize: Style.font.heading
             elide: Text.ElideRight
+          }
+
+          // The host FilterInput is a TextInput: on some Qt/Wayland builds a
+          // middle-click pastes the PRIMARY selection straight into it, and
+          // that clipboard read happens before maximumLength is enforced. This
+          // transparent overlay eats only middle-button events so the text
+          // input never triggers the paste; left-clicks are not in
+          // acceptedButtons, so focus/typing and the IME path are untouched.
+          MouseArea {
+            anchors.fill: filterInput
+            z: 1
+            acceptedButtons: Qt.MiddleButton
+            onPressed: function(mouse) { mouse.accepted = true }
+            onReleased: function(mouse) { mouse.accepted = true }
           }
 
         }
