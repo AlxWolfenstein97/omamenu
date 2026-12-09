@@ -78,15 +78,6 @@ omarchy plugin remove io.github.alxwolfenstein97.omamenu
 - The 4.6 grid launcher already avoids most label truncation; OmaMenu keeps
   the marquee for the list, search, font and plugin rows where it still helps.
 
-## Live smoke test (Omarchy 4.6)
-
-```sh
-omarchy plugin add https://github.com/AlxWolfenstein97/omamenu.git --enable
-omarchy-restart-shell
-# Open menu (Super+Space): check Apps, keybindings mode, uninstall flow, Alt variants.
-# Highlight an overflowing row (long app name, font, plugin id) and watch it scroll.
-# Idle rows should still elide.
-```
 ## Credits
 
 - [Omarchy](https://omarchy.org/) — the first-party menu this clones.
