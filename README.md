@@ -1,93 +1,110 @@
 # OmaMenu
 
-**Stock Omarchy menu, with one habit fixed: highlighted rows that would
-normally die behind an ellipsis scroll far enough to read.**
+**Omarchy's own menu, with one habit fixed: when a highlighted row's name is
+too long and ends in "…", it scrolls so you can read the rest.**
 
-![OmaMenu on Hackerman — highlighted app name mid-marquee](preview.png)
-
-Works in Apps, Fonts, Gaming, plugin enable/disable/clone/remove (including
-the id subline), and search results. Idle rows still elide. Highlighted rows
-that actually overflow pause, scroll once through the hidden tail, pause,
-then reset — no ping-pong, no endless wrap.
-
-## Why
-
-Omarchy’s menu is narrow on purpose. Long labels (`Heroic (Epic Games)`,
-`RetroArch Game Launcher`, `io.github.…` plugin ids) get cut with `…`.
-Hovering or arrowing onto them leaves you guessing. OmaMenu shows the
-rest when you care, and stays quiet when the name already fits.
-
-It also keeps the stock Apps filter: 4.6’s shared `AppLibrary` owns
-`/usr/share/omarchy/default/omarchy/launcher.hides`, the usual
-`NoDisplay` / `OnlyShowIn` scan, icons and launching, so Avahi and friends
-stay out of the list without a private copy.
-
-This is a small fork of the stock menu (the marquee, plus a paste guard, see
-Notes), kept in step with Omarchy 4.6.1's menu. Upstream menu fixes land here
-when we refresh the repo; grab them with `omarchy plugin update`. You don’t
-need to rebase anything yourself.
+![OmaMenu on Hackerman: a highlighted app name partway through scrolling](preview.png)
 
 ## Install
 
-```sh
+OmaMenu is on the [Omarchy plugin marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.alxwolfenstein97.omamenu)
+and installs from there with one click. Or paste this into a terminal:
+
+```bash
 omarchy plugin add https://github.com/AlxWolfenstein97/omamenu.git --enable
 ```
 
-That clones into `~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu`
-and replaces stock `omarchy.menu` (same `clonedFrom` routing the built-in
-clone path uses). Or from a checkout:
+It takes the stock menu's place straight away. `Super + Space` opens it as
+usual. Nothing else is installed.
 
-```sh
-~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu/install.sh
+## Use it
+
+Use the menu as you always do. Arrow onto or hover a row whose name is cut
+off, like `Heroic (Epic Games)`, `RetroArch Game Launcher` or a long plugin
+id, and after a short pause the name scrolls once to its end, pauses, and
+jumps back. Rows that fit stay still, and rows you aren't on keep their "…".
+
+It works in Apps, Fonts, Gaming, the plugin lists (enable, disable, clone,
+remove, including the id line under each name) and search results.
+
+## Turn it off or remove it
+
+| You want to | Do this |
+|-------------|---------|
+| Go back to the stock menu, keep OmaMenu | `~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu/uninstall.sh` |
+| Remove OmaMenu completely | Run the line above, then `omarchy plugin remove io.github.alxwolfenstein97.omamenu` |
+
+The uninstaller switches OmaMenu off and the stock menu back on.
+
+## Good to know
+
+- **It's the stock menu, kept current.** OmaMenu is a small copy of
+  Omarchy's menu (currently 4.6.1's) with only the scrolling and a paste
+  guard added. When Omarchy's menu changes, this repo catches up, and
+  `omarchy plugin update` brings it to you. There's nothing to merge
+  yourself.
+- **Pasting into the search line is turned off.** A launcher never needs a
+  pasted document, and a huge clipboard can stall it. Type instead; the line
+  holds up to 1024 characters.
+- **If you made your own copy of the menu** too, switch that one off
+  yourself: only one menu can be active.
+
+## Siblings
+
+OmaMenu is the one family member that isn't about colors. The others carry
+your theme further: [Chroma](https://github.com/AlxWolfenstein97/chroma),
+[OmaWeb](https://github.com/AlxWolfenstein97/omaweb),
+[OmaOffice](https://github.com/AlxWolfenstein97/omaoffice),
+[OmaOBS](https://github.com/AlxWolfenstein97/omaobs),
+[OmaCursor](https://github.com/AlxWolfenstein97/omacursor),
+[OmaHud](https://github.com/AlxWolfenstein97/omahud),
+[OmaBoot](https://github.com/AlxWolfenstein97/omaboot) and
+[OmaVT](https://github.com/AlxWolfenstein97/omavt).
+
+<details>
+<summary><strong>How it works</strong> (for marketplace review and the curious)</summary>
+
+### What it is
+
+A menu-kind shell plugin whose manifest says `"clonedFrom": "omarchy.menu"`,
+the same routing Omarchy's own "clone a plugin" uses. While it's enabled the
+stock `omarchy.menu` is off, and calls to
+`omarchy.menu`, from the bar or anywhere else, reach OmaMenu instead. `Menu.qml`, `BarWidget.qml` and
+`MenuModel.js` are copies of Omarchy 4.6.1's, plus:
+
+- **the marquee:** a highlighted row whose label or detail line overflows
+  waits, scrolls once through the hidden part, waits, then resets. No
+  bouncing back and forth, no endless loop;
+- **a paste guard:** the search line ignores `Ctrl + V` and
+  `Shift + Insert`, a transparent layer eats middle-clicks (some Qt/Wayland
+  builds paste the primary selection on middle-click before the length limit
+  applies), input-method commits are refused, and the text is capped at 1024
+  characters.
+
+App search, hidden entries (`launcher.hides`, `NoDisplay`, `OnlyShowIn`),
+icons and launching all come from the shell's shared `AppLibrary`, which
+Omarchy 4.6 hands to menu plugins, so OmaMenu keeps no copies of those.
+
+### What it writes
+
+Nothing outside the shell's plugin settings. `install.sh` enables OmaMenu
+(which turns the stock menu off) and refreshes the shell; `uninstall.sh`
+disables OmaMenu and enables `omarchy.menu` again. The files stay until
+`omarchy plugin remove`. No packages, hooks or menu entries.
+
+```bash
+bash ~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu/check.sh
 ```
 
-**Needs:** Omarchy shell / Quickshell. Super+Space opens the menu.
+### Credits
 
-No extra packages — OmaMenu is a Quickshell menu clone, not a Pillow mockup
-carousel. (The Extender plugins that *do* draw PNGs pull `python-pillow`
-themselves; see [Chroma](https://github.com/AlxWolfenstein97/chroma) for the
-family map.)
+- [Omarchy](https://omarchy.org/): the menu this copies.
+- [OMCP](https://github.com/btsouth/omarchy-omcp), the MCP desktop bridge:
+  OmaMenu was largely built through it, opening the menu, trying every list,
+  catching empty lists and scrolling bugs, and taking the Hackerman preview.
 
-## Disable vs remove
-
-| Action | What happens |
-|--------|----------------|
-| `./uninstall.sh` | Disables this clone and re-enables stock `omarchy.menu`. No packages to drop. |
-| `omarchy plugin remove …` | Deletes the plugin folder after uninstall. |
-
-**Full wipe** — copy-paste:
-
-```sh
-~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu/uninstall.sh
-omarchy plugin remove io.github.alxwolfenstein97.omamenu
-```
-
-## Notes
-
-- 4.6 injects the shell’s shared `AppLibrary` into menu-kind plugins, so
-  OmaMenu carries no private `AppSearch.js` copy, hide-list scan or icon index.
-  Apps, hidden entries and icons stay in lockstep with stock.
-- Bar widget IPC targets stay `omarchy.menu`; the shell routes them through
-  `clonedFrom`.
-- The search line ignores clipboard paste (`Ctrl+V`, `Shift+Insert`) and caps
-  at 1024 characters. A launcher never needs a pasted document, and an
-  unbounded clipboard transfer is an easy way to stall it.
-
-## Limits
-
-- Marquee only runs on highlighted overflow rows; idle rows still elide.
-- The 4.6 grid launcher already avoids most label truncation; OmaMenu keeps
-  the marquee for the list, search, font and plugin rows where it still helps.
-
-## Credits
-
-- [Omarchy](https://omarchy.org/) — the first-party menu this clones.
-- [OMCP](https://github.com/btsouth/omarchy-omcp) — MCP desktop bridge
-  (screenshots, themes, window focus, …). This plugin was basically built
-  through it: open the menu, poke Apps / Gaming / Fonts / plugin pickers,
-  catch empty lists and mid-marquee bugs, swap to Hackerman for the preview,
-  repeat.
+</details>
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Built on Omarchy’s first-party menu.
+MIT, see [LICENSE](LICENSE). Built on Omarchy's own menu.
