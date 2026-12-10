@@ -85,8 +85,7 @@ omarchy plugin remove io.github.alxwolfenstein97.omamenu
   (screenshots, themes, window focus, …). This plugin was basically built
   through it: open the menu, poke Apps / Gaming / Fonts / plugin pickers,
   catch empty lists and mid-marquee bugs, swap to Hackerman for the preview,
-  repeat. Install with
-  `omarchy plugin add https://github.com/btsouth/omarchy-omcp --enable`.
+  repeat.
 
 ## License
 
