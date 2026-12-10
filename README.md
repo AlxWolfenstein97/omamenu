@@ -22,9 +22,10 @@ It also keeps the stock Apps filter: 4.6’s shared `AppLibrary` owns
 `NoDisplay` / `OnlyShowIn` scan, icons and launching, so Avahi and friends
 stay out of the list without a private copy.
 
-This is a small fork of stock menu (marquee only) — rebased onto Omarchy 4.6
-so upstream menu fixes land here when we refresh the repo; grab them with
-`omarchy plugin update`. You don’t need to rebase anything yourself.
+This is a small fork of the stock menu (the marquee, plus a paste guard, see
+Notes), kept in step with Omarchy 4.6.1's menu. Upstream menu fixes land here
+when we refresh the repo; grab them with `omarchy plugin update`. You don’t
+need to rebase anything yourself.
 
 ## Install
 
