@@ -7,8 +7,8 @@ too long and ends in "…", it scrolls so you can read the rest.**
 
 ## Install
 
-OmaMenu is on the [Omarchy plugin marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.alxwolfenstein97.omamenu)
-and installs from there with one click. Or paste this into a terminal:
+If you came here from the plugin marketplace, its install button does it in
+one click. Or paste this into a terminal:
 
 ```bash
 omarchy plugin add https://github.com/AlxWolfenstein97/omamenu.git --enable
