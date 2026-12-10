@@ -14,8 +14,20 @@ and installs from there with one click. Or paste this into a terminal:
 omarchy plugin add https://github.com/AlxWolfenstein97/omamenu.git --enable
 ```
 
-It takes the stock menu's place straight away. `Super + Space` opens it as
-usual. Nothing else is installed.
+It takes the stock menu's place straight away. Nothing else is installed.
+
+OmaMenu doesn't bind any keys. It answers whatever opens the Omarchy menu:
+`Super + Space` by default, and the other keys that open part of it, like
+`Super + Escape` for the System menu. So if you change those keys, OmaMenu
+follows. Keys live in `~/.config/hypr/bindings.lua`. For example, to also
+open it with `Super + M`, add:
+
+```lua
+o.bind("SUPER + M", "Omarchy menu", { menu = "root" })
+```
+
+To give `Super + Space` to something else, use `o.rebind("SUPER + SPACE", …)`
+there instead. Omarchy's own notes at the top of that file explain both.
 
 ## Use it
 

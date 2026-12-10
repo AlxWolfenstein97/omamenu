@@ -23,7 +23,7 @@ fi
 omarchy-shell -q shell rescanPlugins >/dev/null 2>&1 || true
 omarchy-shell -q omarchy.menu refresh >/dev/null 2>&1 || true
 
-note "done — Super+Space opens OmaMenu (scrolling labels)"
+note "done — the Omarchy menu now opens as OmaMenu (scrolling labels)"
 note "stock omarchy.menu stays disabled while this clone is enabled"
 note "if you also have a personal menu clone enabled, disable it yourself"
 exit 0
