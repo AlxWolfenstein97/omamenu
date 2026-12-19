@@ -63,15 +63,20 @@ The uninstaller switches OmaMenu off and the stock menu back on.
 
 ## Siblings
 
-OmaMenu is the one family member that isn't about colors. The others carry
-your theme further: [Chroma](https://github.com/AlxWolfenstein97/chroma),
-[OmaWeb](https://github.com/AlxWolfenstein97/omaweb),
-[OmaOffice](https://github.com/AlxWolfenstein97/omaoffice),
-[OmaOBS](https://github.com/AlxWolfenstein97/omaobs),
-[OmaCursor](https://github.com/AlxWolfenstein97/omacursor),
-[OmaHud](https://github.com/AlxWolfenstein97/omahud),
-[OmaBoot](https://github.com/AlxWolfenstein97/omaboot) and
-[OmaVT](https://github.com/AlxWolfenstein97/omavt).
+The theming plugins, one per part of the desktop:
+[Chroma](https://github.com/AlxWolfenstein97/chroma) (GTK apps, matched to
+Qt), [OmaBoot](https://github.com/AlxWolfenstein97/omaboot) (the Limine boot
+menu), [OmaVT](https://github.com/AlxWolfenstein97/omavt) (the text console),
+[OmaOBS](https://github.com/AlxWolfenstein97/omaobs) (OBS Studio),
+[OmaOffice](https://github.com/AlxWolfenstein97/omaoffice) (LibreOffice),
+[OmaHud](https://github.com/AlxWolfenstein97/omahud) (MangoHud),
+[OmaCursor](https://github.com/AlxWolfenstein97/omacursor) (the mouse
+pointer), [OmaWeb](https://github.com/AlxWolfenstein97/omaweb) (websites),
+[OmaSteam](https://github.com/AlxWolfenstein97/omasteam) (Steam) and
+[OmaChat](https://github.com/AlxWolfenstein97/omachat) (Discord). None of them
+needs another. [Chroma's
+README](https://github.com/AlxWolfenstein97/chroma#why-these-plugins-exist-no-reason-left-for-gray)
+tells the longer story.
 
 <details>
 <summary><strong>How it works</strong> (for marketplace review and the curious)</summary>
