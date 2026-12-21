@@ -52,7 +52,8 @@ The uninstaller switches OmaMenu off and the stock menu back on.
 
 - **It's the stock menu, kept current.** OmaMenu is a small copy of
   Omarchy's menu (currently 4.6.1's) with only the scrolling and a paste
-  guard added. When Omarchy's menu changes, this repo catches up, and
+  guard added. When Omarchy's menu changes (a weekly job compares it with
+  the newest stable release and says so), this repo catches up, and
   `omarchy plugin update` brings it to you. There's nothing to merge
   yourself.
 - **Pasting into the search line is turned off.** A launcher never needs a

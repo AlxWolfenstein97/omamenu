@@ -1,0 +1,5 @@
+# App watch: see tests/app_watch.py. Tab-separated: name, url, pattern, [section].
+# Omarchy's own menu (newest stable release), which OmaMenu's files copy.
+omarchy-menu	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/menu/Menu.qml	(?m)^(.*\S.*)$
+omarchy-menu-model	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/menu/MenuModel.js	(?m)^(.*\S.*)$
+omarchy-menu-widget	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/menu/BarWidget.qml	(?m)^(.*\S.*)$
