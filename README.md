@@ -117,9 +117,6 @@ bash ~/.config/omarchy/plugins/io.github.alxwolfenstein97.omamenu/check.sh
 ### Credits
 
 - [Omarchy](https://omarchy.org/): the menu this copies.
-- [OMCP](https://github.com/btsouth/omarchy-omcp), the MCP desktop bridge:
-  OmaMenu was largely built through it, opening the menu, trying every list,
-  catching empty lists and scrolling bugs, and taking the Hackerman preview.
 
 </details>
 
