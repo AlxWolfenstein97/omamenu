@@ -59,6 +59,10 @@ The uninstaller switches OmaMenu off and the stock menu back on.
 - **Pasting into the search line is turned off.** A launcher never needs a
   pasted document, and a huge clipboard can stall it. Type instead; the line
   holds up to 1024 characters.
+- **The app grid still cuts long names off.** The grid of big icons looks
+  like part of the menu, but it belongs to Omarchy's dock, which OmaMenu
+  can't change. Nothing is broken on your side. To read a long name in full,
+  look the app up in the normal menu instead, and it scrolls there.
 - **If you made your own copy of the menu** too, switch that one off
   yourself: only one menu can be active.
 
